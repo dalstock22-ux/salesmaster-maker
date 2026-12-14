@@ -100,14 +100,13 @@
     <p>좌·우 중 한쪽이라도 30만에 조금 모자라면 그날은 0점이고 실적은 다음 날로 넘어갑니다. <b>약한 쪽이 조금 모자란 날은 본인 구매로 채울 수 있습니다</b>(본인 PV는 약한 쪽에 더해짐).</p></div>`}function ft(e,t){let n=e.nextShort,r=e.last;if(!n||!r||n.total===0||n.total>5e4)return``;let i=n.selfCanFix?ut(t,n.total):``;return`<div class="mo-miss now" role="alert"><b class="mo-miss-h">${J(r.date)} 다음 날, 놓치지 마세요</b><p>${n.selfCanFix?`본인이 <b>${q(n.total)} PV</b>만 사면`:`${n.left?`좌`:`우`}쪽에 <b>${q(n.total)} PV</b>만 더 들어오면`} 매칭됩니다.${i?` 가장 싸게: ${i}`:``}</p></div>`}function pt(e,t={}){e.innerHTML=`<div class="panel mo">
     <h2>마이오피스 일일 기록 붙여넣기</h2>
     <p class="mo-how">내 실제 기록을 날짜별로 풀어 봅니다. 날짜마다 매칭이 됐는지, 몇 PV가 모자랐는지, 리셋으로 사라진 구매가 있는지 짚어 드립니다.</p>
-    <div class="mo-steps"><b>엑셀 파일을 올리는 칸이 아닙니다.</b> 마이오피스 화면에 보이는 <b>표의 글자를 복사해서 아래 빈칸에 붙여 넣는</b> 방식입니다.
-      <ol>
+    <p class="muted" style="margin:0 0 8px">마이오피스 화면의 표 글자를 복사해 아래 칸에 붙여 넣습니다(엑셀 파일을 올리는 것이 아닙니다).</p>
+    <textarea id="moIn" rows="4" placeholder="여기를 누르고 복사한 표를 붙여 넣으세요 (Ctrl+V)" aria-label="마이오피스 일일 기록"></textarea>
+    <details class="mini"><summary>복사하는 방법 보기</summary><ol>
         <li>애터미에 로그인해 <b>마이오피스</b>에서 날짜별 후원 실적 표를 엽니다. 맨 윗줄에 <b>기준일자 · 회원등급 · 보유PV …</b> 칸 이름이 있는 표입니다.</li>
         <li><b>컴퓨터</b>: 표의 첫 칸(기준일자)부터 마지막 줄까지 마우스로 끌어서 칠한 뒤 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 복사합니다.<br><b>휴대폰</b>: 표 글자를 길게 눌러 선택 막대를 표 끝까지 늘린 뒤 '복사'를 누릅니다.</li>
-        <li>아래 빈칸을 한 번 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd>(휴대폰은 길게 눌러 '붙여넣기')로 붙여 넣은 뒤 <b>분석하기</b>를 누릅니다.</li>
-      </ol>
-      <span class="muted">칸이 조금 어긋나게 붙어도 괜찮습니다. 날짜와 숫자만 읽어서 계산합니다.</span></div>
-    <textarea id="moIn" rows="6" placeholder="여기를 누르고 복사한 표를 붙여 넣으세요 (Ctrl+V)" aria-label="마이오피스 일일 기록"></textarea>
+        <li>위 빈칸을 한 번 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd>(휴대폰은 길게 눌러 '붙여넣기')로 붙여 넣은 뒤 <b>분석하기</b>를 누릅니다.</li>
+      </ol></details>
     <div class="row"><button class="btn" id="moGo">분석하기</button><button class="btn ghost" id="moClr">지우기</button></div>
     <p class="muted">붙여 넣은 기록은 이 기기 안에서만 계산하고 어디로도 보내지 않습니다.</p>
     <div id="moOut"></div></div>`;let n=e.querySelector(`#moIn`),r=e.querySelector(`#moOut`),i=()=>{let{rows:e,skipped:i}=ge(n.value);if(!e.length){r.innerHTML=n.value.trim()?`<div class="req warn"><span class="req-ic" aria-hidden="true">!</span><div><b>표를 읽지 못했습니다</b><p>"기준일자"부터 마지막 날짜 줄까지, 숫자가 모두 들어가게 복사해 주세요.</p></div></div>`:``;return}let a=t.n?.()||4e3,o=Se(e,a),s=e[0].date,c=o.last,l=o.days.filter(e=>e.notes.some(e=>e.kind===`near`||e.kind===`wasteSelf`||e.kind===`diff`||e.kind===`noGrade`)),u=o.nextShort,d=u.total===0?`이월만으로 30만 조건이 됩니다`:[u.left?`좌 <b>${q(u.left)} PV</b>`:``,u.right?`우 <b>${q(u.right)} PV</b>`:``].filter(Boolean).join(`, `)+` 더 들어오면 매칭됩니다`;r.innerHTML=`

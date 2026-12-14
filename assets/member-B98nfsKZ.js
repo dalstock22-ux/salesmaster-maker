@@ -1,4 +1,4 @@
-import{D as e,E as t,F as n,M as r,N as i,O as a,P as o,_ as s,a as c,b as l,c as u,d,f,g as p,h as m,i as ee,l as h,m as g,n as _,o as v,p as y,r as b,s as x,u as S,v as C,w,y as T}from"./theme-CIOqd3JV.js";var E=1e4,D=e=>`${Math.round(e/E)}만`;function O(e,t={}){let n=t.points??15,r=t.nValue??0,i=0,a=0,o=1,s=0,c=0,l=``,u=(e,t)=>{let n=Math.min(100,t/(40*E)*100),r=t>=30*E;return`<div class="mx-cup${r?` ok`:``}"><span class="mx-side">${e}</span>
+import{D as e,E as t,F as n,M as r,N as i,O as a,P as o,_ as s,a as c,b as l,c as u,d,f,g as p,h as m,i as ee,l as h,m as g,n as _,o as v,p as y,r as b,s as x,u as S,v as C,w,y as T}from"./theme-BDTJq3RM.js";var E=1e4,D=e=>`${Math.round(e/E)}만`;function O(e,t={}){let n=t.points??15,r=t.nValue??0,i=0,a=0,o=1,s=0,c=0,l=``,u=(e,t)=>{let n=Math.min(100,t/(40*E)*100),r=t>=30*E;return`<div class="mx-cup${r?` ok`:``}"><span class="mx-side">${e}</span>
       <div class="mx-glass" aria-label="${e} ${D(t)} PV"><i class="mx-line"><em>30만</em></i><b class="mx-fill" style="height:${n}%"></b></div>
       <strong class="mx-v">${D(t)}</strong><small>${r?`30만 넘음 ✓`:`${D(30*E-t)} 더 필요`}</small></div>`},d=()=>{let t=i>=30*E&&a>=30*E;e.innerHTML=`<section class="mx" aria-label="후원수당이 생기는 원리">
       <div class="mx-head"><span class="mx-kicker">후원수당이 생기는 순간</span>
@@ -36,13 +36,14 @@ import{D as e,E as t,F as n,M as r,N as i,O as a,P as o,_ as s,a as c,b as l,c a
     <p class="howto-tip">메뉴나 <span class="qmark">?</span> 표시에 마우스를 대면(휴대폰은 길게 누르면) 설명이 나옵니다. 입력한 숫자는 이 기기에만 저장되고 밖으로 나가지 않습니다.</p>
   </details>
   <div class="panel"><h2>먼저 내 숫자를 넣어 주세요</h2>
-    <div class="mo-steps"><b>빠른 방법: 마이오피스 표를 붙여 넣기</b> (엑셀 파일을 올리는 것이 아니라 화면의 글자를 복사합니다)
-      <ol><li>마이오피스에서 <b>기준일자 · 매출 좌(PV) · 매출 우(PV) · 회원매출(PV) · 소실적(PV) · 직급 · 세미세일즈</b> 표를 엽니다.</li>
-      <li>컴퓨터는 표의 '기준일자'부터 '달성/미달성'까지 마우스로 끌어 칠하고 <kbd>Ctrl</kbd>+<kbd>C</kbd>, 휴대폰은 길게 눌러 선택한 뒤 '복사'.</li>
-      <li>아래 칸에 붙여 넣으면(<kbd>Ctrl</kbd>+<kbd>V</kbd>) 좌·우·본인 구매 칸이 저절로 채워집니다.</li></ol>
-      <textarea id="mPaste" rows="3" placeholder="여기를 누르고 복사한 표를 붙여 넣으세요 (Ctrl+V)" aria-label="마이오피스 반월 실적 표"></textarea>
-      <div id="mPasteMsg"></div></div>
-    <p class="muted" style="margin:12px 0">또는 마이오피스 숫자를 아래 칸에 직접 옮겨 적어도 됩니다.</p><div class="grid">
+    <div class="paste-box"><b>빠른 방법</b> 마이오피스 반월 실적 표를 복사해 붙여 넣으면 아래 칸이 저절로 채워집니다.
+      <textarea id="mPaste" rows="2" placeholder="여기를 누르고 복사한 표를 붙여 넣으세요 (Ctrl+V)" aria-label="마이오피스 반월 실적 표"></textarea>
+      <div id="mPasteMsg"></div>
+      <details class="mini"><summary>복사하는 방법 보기</summary><ol>
+        <li>마이오피스에서 <b>기준일자 · 매출 좌 · 매출 우 · 회원매출 · 소실적 · 직급 · 세미세일즈</b> 표를 엽니다.</li>
+        <li>컴퓨터: '기준일자'부터 마지막 '달성/미달성'까지 마우스로 끌어 칠하고 <kbd>Ctrl</kbd>+<kbd>C</kbd>. 휴대폰: 길게 눌러 선택한 뒤 '복사'.</li>
+        <li>위 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd>(휴대폰은 길게 눌러 '붙여넣기'). 엑셀 파일을 올리는 것이 아닙니다.</li></ol></details></div>
+    <p class="or-line"><span>또는 직접 적기</span></p><div class="grid">
     ${z(`mL`,`이번 반월 좌 실적<span class="qmark" data-tip="마이오피스 후원수당 화면의 이번 반월 좌측 실적(PV)입니다. 반월은 1~15일, 16일~말일로 나뉩니다.">?</span>`,``)}${z(`mR`,`이번 반월 우 실적<span class="qmark" data-tip="마이오피스의 이번 반월 우측 실적(PV)입니다. 좌·우 중 적은 쪽이 약한 쪽입니다.">?</span>`,``)}${z(`mS`,`이번 반월 본인 구매<span class="qmark" data-tip="약한 쪽이 30만 PV 이상이면 본인 구매가 약한 쪽 실적에 더해져 판매사 조건 계산에 들어갑니다.">?</span><small class="hint">이번 반월(1~15일 또는 16일~말일)에 내 아이디로 산 PV</small>`,``)}${z(`mC`,`본인 누적 PV<span class="qmark">?</span><small class="hint">마이오피스의 본인 누적(보유PV)을 그대로 · 이번 반월 구매 포함</small>`,``)}
   </div><div id="mReq"></div></div>
   <section class="mhero" id="mHero" hidden>
