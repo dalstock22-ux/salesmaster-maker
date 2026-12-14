@@ -41,7 +41,7 @@
     <p class="mx-note">팀장(좌·우 판매사 2명씩 + 대리점), 국장(좌·우 팀장 2명씩 + 총판)으로 오를수록 받는 직급수당 풀이 늘어납니다. 수당은 회사 마케팅 플랜에 따릅니다.</p>
   </section>`}var ot={usual:`0`,cum:`0`,n:`4000`,days:`15`,h:`6`,smL:`0`,smR:`0`,dmL:`0`,dmR:`0`,members:[{name:`좌 회원1`,side:`L`,pv:30*t},{name:`좌 회원2`,side:`L`,pv:30*t},{name:`좌 회원3`,side:`L`,pv:20*t},{name:`우 회원1`,side:`R`,pv:30*t},{name:`우 회원2`,side:`R`,pv:30*t}]};function st(e,n,i,a=`rankmaker.consult.v1`){let o;try{o={...ot,...JSON.parse(localStorage.getItem(a)??`{}`)}}catch{o={...ot}}let s=()=>{try{localStorage.setItem(a,JSON.stringify(o))}catch{}},c=I(n,100*t,{asOf:i}),l=c?c.totalPrice/c.totalPV:1.8,u=(e,t,n)=>`<label><span class="lb">${t} <span class="unit">(${n})</span></span><input data-k="${e}" value="${rt(W(o[e]))}" inputmode="decimal" autocomplete="off"></label>`;e.innerHTML=`${at(Number(o.n)||4e3)}
     <div class="panel"><h2>1. 내 정보</h2><div class="grid">
-      ${u(`cum`,`본인 누적 구매`,`만 PV · 없으면 0`)}
+      ${u(`cum`,`지금까지 본인 누적 구매`,`만 PV · 가입 후 오늘까지 산 전체 · 없으면 0`)}
       ${u(`usual`,`평소 반월마다 쓰는 생필품`,`만 PV`)}
       ${u(`days`,`결제할 수 있는 날`,`일 · 반월 15일`)}
       <label><span class="lb">계산 기간</span><select data-k="h">${[2,6,12,24].map(e=>`<option value="${e}"${String(e)===o.h?` selected`:``}>${e}반월 (${e/2}개월)</option>`).join(``)}</select></label>
@@ -147,7 +147,7 @@
     <p class="gs-how">판매사 1명을 <b>좌·우 몇 명, 1인 얼마, 본인 매출 얼마</b>로 만들 때 반월 후원수당과 본인 부담이 어떻게 달라지는지 비교하고, 목표별로 가장 효율적인 구성을 찾습니다.</p>
     <div class="grid">
       <label><span class="lb">판매사 회원등급</span><select data-k="g">${n.map(e=>`<option value="${e}"${e===a.g?` selected`:``}>${r[e].name}</option>`).join(``)}</select></label>
-      ${c(`cum`,`본인 누적 구매`,`PV`)}${c(`a`,`소비자 1인 평균 반월 구매`,`PV`)}${c(`sup`,`지원받는 회원 1인 최대`,`PV`)}${c(`self`,`본인 매출 최대`,`PV`)}
+      ${c(`cum`,`지금까지 본인 누적 구매`,`PV`)}${c(`a`,`소비자 1인 평균 반월 구매`,`PV`)}${c(`sup`,`지원받는 회원 1인 최대`,`PV`)}${c(`self`,`본인 매출 최대`,`PV`)}
     </div>
     <div class="row" style="margin-top:8px">${l(`split`,`회원이 반월 안에 날짜를 나눠 산다(스폰서가 날짜를 맞춰 줌)`)}</div>
     <div id="smOut"></div>
