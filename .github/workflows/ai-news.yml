@@ -1,0 +1,28 @@
+name: ai-news
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # 3시간마다 (급한 기사가 아니라 넉넉히, GitHub 예약이 가끔 빠져도 괜찮음)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ai-news
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect AI news (news branch only, site is not rebuilt)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          git fetch origin news:news 2>/dev/null && git show news:ai-news.json > /tmp/ai-news.json || true
+          python .github/ai_news.py /tmp/ai-news.json
+          mkdir -p /tmp/out && cp /tmp/ai-news.json /tmp/out/ai-news.json
+          cd /tmp/out && git init -q -b news && git add ai-news.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "AI 뉴스 자동 갱신"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" news
