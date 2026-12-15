@@ -1,4 +1,4 @@
-import{c as e,g as t,h as n,m as r,o as i,p as a,s as o}from"./engine-C6Ezq-ze.js";import{C as s,S as c,_ as l,a as u,b as d,c as f,d as p,f as m,g as h,h as g,i as _,l as v,m as y,n as b,o as ee,p as x,s as S,t as C,u as w,v as T,x as E,y as te}from"./icons-Dpz57O8w.js";var D=1e4,O=e=>`${Math.round(e/D)}만`;function k(e,t={}){let n=t.points??15,r=t.nValue??0,i=0,a=0,o=1,s=0,c=0,l=``,u=(e,t)=>{let n=Math.min(100,t/(40*D)*100),r=t>=30*D;return`<div class="mx-cup${r?` ok`:``}"><span class="mx-side">${e}</span>
+import{c as e,g as t,h as n,m as r,o as i,p as a,s as o}from"./engine-Bhedicb8.js";import{C as s,S as c,_ as l,a as u,b as d,c as f,d as p,f as m,g as h,h as g,i as _,l as v,m as y,n as b,o as ee,p as x,s as S,t as C,u as w,v as T,x as E,y as te}from"./icons-DaQEoKGg.js";var D=1e4,O=e=>`${Math.round(e/D)}만`;function k(e,t={}){let n=t.points??15,r=t.nValue??0,i=0,a=0,o=1,s=0,c=0,l=``,u=(e,t)=>{let n=Math.min(100,t/(40*D)*100),r=t>=30*D;return`<div class="mx-cup${r?` ok`:``}"><span class="mx-side">${e}</span>
       <div class="mx-glass" aria-label="${e} ${O(t)} PV"><i class="mx-line"><em>30만</em></i><b class="mx-fill" style="height:${n}%"></b></div>
       <strong class="mx-v">${O(t)}</strong><small>${r?`30만 넘음 ✓`:`${O(30*D-t)} 더 필요`}</small></div>`},d=()=>{let t=i>=30*D&&a>=30*D;e.innerHTML=`<section class="mx" aria-label="후원수당이 생기는 원리">
       <div class="mx-head"><span class="mx-kicker">후원수당이 생기는 순간</span>
@@ -40,13 +40,18 @@ import{c as e,g as t,h as n,m as r,o as i,p as a,s as o}from"./engine-C6Ezq-ze.j
     <p class="howto-tip">메뉴나 <span class="qmark">?</span> 표시에 마우스를 대면(휴대폰은 길게 누르면) 설명이 나옵니다. 입력한 숫자는 이 기기에만 저장되고 밖으로 나가지 않습니다.</p>
   </details>
   <div class="panel"><h2>먼저 내 숫자를 넣어 주세요</h2>
-    <div class="paste-box"><b>빠른 방법</b> 마이오피스 반월 실적 표를 복사해 붙여 넣으면 아래 칸이 저절로 채워집니다.
-      <textarea id="mPaste" rows="2" placeholder="여기를 누르고 복사한 표를 붙여 넣으세요 (Ctrl+V)" aria-label="마이오피스 반월 실적 표"></textarea>
+    <div class="paste-box"><b>빠른 방법</b> 마이오피스 화면의 표 글자를 복사해 붙여 넣으면 아래 칸이 저절로 채워집니다. 엑셀 파일을 올리는 것이 아니라 <b>화면 글자를 복사</b>하는 것입니다.
+      <ol class="mo-path">
+        <li><b>좌·우 실적과 본인 누적</b>: 애터미 홈페이지에 로그인 → <b>마이오피스</b> → 위 메뉴 <b>수당</b> → <b>수당 정산</b> → <b>[하위매출 정산]</b> 탭 → <b>[1~15일]</b> 또는 <b>[16일~말일]</b> → <b>[검색]</b></li>
+        <li>"전체 ○ 좌 합계 …PV" 줄부터 표 맨 아래 줄까지 마우스로 끌어 칠하고 <kbd>Ctrl</kbd>+<kbd>C</kbd> → 아래 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd></li>
+        <li><b>이번 반월 본인 구매</b>: 위 메뉴 <b>매출</b> → <b>나의 매출</b> → 기간을 이번 반월(예: 12-01 ~ 12-15)로 바꾸고 <b>[검색]</b> → "전체 ○ 총 ○○PV" 줄부터 표를 똑같이 복사해 아래 칸에 한 번 더 붙여 넣기</li>
+      </ol>
+      <textarea id="mPaste" rows="2" placeholder="여기를 누르고 복사한 표를 붙여 넣으세요 (Ctrl+V)" aria-label="마이오피스 표 붙여넣기"></textarea>
       <div id="mPasteMsg"></div>
-      <details class="mini"><summary>복사하는 방법 보기</summary><ol>
-        <li>마이오피스에서 <b>기준일자 · 매출 좌 · 매출 우 · 회원매출 · 소실적 · 직급 · 세미세일즈</b> 표를 엽니다.</li>
-        <li>컴퓨터: '기준일자'부터 마지막 '달성/미달성'까지 마우스로 끌어 칠하고 <kbd>Ctrl</kbd>+<kbd>C</kbd>. 휴대폰: 길게 눌러 선택한 뒤 '복사'.</li>
-        <li>위 칸을 누르고 <kbd>Ctrl</kbd>+<kbd>V</kbd>(휴대폰은 길게 눌러 '붙여넣기'). 엑셀 파일을 올리는 것이 아닙니다.</li></ol></details></div>
+      <details class="mini"><summary>휴대폰에서 복사하는 방법</summary><ol>
+        <li>애터미 앱 또는 휴대폰 인터넷으로 같은 화면(수당 → 수당 정산 → 하위매출 정산)을 엽니다.</li>
+        <li>표 첫 글자를 길게 눌러 선택한 뒤, 선택 막대를 표 끝까지 끌어 늘리고 '복사'를 누릅니다.</li>
+        <li>이 칸을 길게 눌러 '붙여넣기'를 누릅니다. 잘 안 되면 아래 칸에 숫자를 직접 적어도 됩니다.</li></ol></details></div>
     <p class="or-line"><span>또는 직접 적기</span></p><div class="grid">
     ${B(`mL`,`이번 반월 좌 실적<span class="qmark" data-tip="마이오피스 후원수당 화면의 이번 반월 좌측 실적(PV)입니다. 반월은 1~15일, 16일~말일로 나뉩니다.">?</span>`,``)}${B(`mR`,`이번 반월 우 실적<span class="qmark" data-tip="마이오피스의 이번 반월 우측 실적(PV)입니다. 좌·우 중 적은 쪽이 약한 쪽입니다.">?</span>`,``)}${B(`mS`,`이번 반월 본인 구매<span class="qmark" data-tip="약한 쪽이 30만 PV 이상이면 본인 구매가 약한 쪽 실적에 더해져 판매사 조건 계산에 들어갑니다.">?</span><small class="hint">이번 반월(1~15일 또는 16일~말일)에 내 아이디로 산 PV</small>`,``)}${B(`mC`,`본인 누적 PV<span class="qmark">?</span><small class="hint">마이오피스의 본인 누적(보유PV)을 그대로 · 이번 반월 구매 포함</small>`,``)}
   </div><div id="mReq"></div></div>
@@ -60,28 +65,27 @@ import{c as e,g as t,h as n,m as r,o as i,p as a,s as o}from"./engine-C6Ezq-ze.j
   <a class="cs-go" href="#consult"><b>무엇부터 해야 할지 모르겠다면</b><span>내 구매·아래 회원을 넣고 순서와 날짜를 받아 보세요 · 종합 컨설팅 ›</span></a>
   <div id="mOut"></div>
   <div id="mMx"></div>`,j(`#mStart`).addEventListener(`click`,()=>{let e=j(`#mPaste`);e.scrollIntoView({behavior:`smooth`,block:`center`}),setTimeout(()=>e.focus(),350)});for(let[e,t]of Object.entries({mPaste:`이 칸에 무엇을 넣나요?
-마이오피스의 반월 실적 표(기준일자 · 매출 좌 · 매출 우 · 회원매출 · 소실적 · 직급 · 세미세일즈)를 복사해 붙여 넣습니다.
+마이오피스 화면의 표 글자를 복사해 붙여 넣습니다(엑셀 파일 아님).
 
-어떻게?
-컴퓨터: 표의 '기준일자'부터 마지막 '달성/미달성'까지 마우스로 끌어 칠하고 Ctrl+C → 이 칸을 누르고 Ctrl+V.
-휴대폰: 표 글자를 길게 눌러 선택을 표 끝까지 늘리고 '복사' → 이 칸을 길게 눌러 '붙여넣기'.
+① 좌·우 실적·본인 누적: 마이오피스 → 수당 → 수당 정산 → [하위매출 정산] 탭 → [1~15일] 또는 [16일~말일] → [검색] → 표 복사
+② 이번 반월 본인 구매: 마이오피스 → 매출 → 나의 매출 → 기간을 이번 반월로 → [검색] → 표 복사
 
-엑셀 파일을 올리는 것이 아닙니다. 붙이면 좌·우·본인 구매 칸이 저절로 채워집니다.`,mL:`어디서 보나요?
-마이오피스 반월 실적 표의 '매출 좌(PV)' 숫자입니다.
+두 표를 차례로 붙여 넣으면 칸이 저절로 채워집니다.`,mL:`어디서 보나요?
+마이오피스 → 수당 → 수당 정산 → [하위매출 정산] 탭에서 [1~15일] 또는 [16일~말일]로 검색했을 때 위에 나오는 '좌 합계' 숫자입니다.
 
 어떻게 적나요?
 만 PV 단위로 적습니다. 1,905,300 PV면 190.53.
 
 무슨 뜻인가요?
 이번 반월(1~15일 또는 16일~말일) 동안 내 왼쪽 아래 회원들이 산 PV 합계입니다. 판매사가 되려면 250만 이상이어야 합니다.`,mR:`어디서 보나요?
-마이오피스 반월 실적 표의 '매출 우(PV)' 숫자입니다.
+같은 화면(수당 → 수당 정산 → 하위매출 정산)의 '우 합계' 숫자입니다.
 
 어떻게 적나요?
 만 PV 단위로 적습니다. 968,000 PV면 96.8.
 
 무슨 뜻인가요?
 이번 반월 동안 내 오른쪽 아래 회원들이 산 PV 합계입니다. 좌·우 중 작은 쪽이 약한 쪽(소실적)입니다.`,mS:`어디서 보나요?
-마이오피스 반월 실적 표의 '회원매출(PV)' 숫자입니다.
+마이오피스 → 매출 → 나의 매출에서 기간을 이번 반월로 바꾸고 검색했을 때 나오는 '총 ○○PV' 숫자입니다.
 
 어떻게 적나요?
 934,000 PV면 93.4. 이번 반월에 산 것이 없으면 비워 둡니다.
@@ -89,7 +93,7 @@ import{c as e,g as t,h as n,m as r,o as i,p as a,s as o}from"./engine-C6Ezq-ze.j
 무슨 뜻인가요?
 이번 반월에 내 아이디로 산 PV입니다. 약한 쪽이 30만 이상이면 이 숫자가 약한 쪽에 더해져 소실적이 됩니다.
 예: 우 96.8만 + 본인 93.4만 = 소실적 190.2만.`,mC:`어디서 보나요?
-마이오피스에 보이는 본인 누적 PV(보유PV)입니다. 가입 후 지금까지 산 전체입니다.
+마이오피스 첫 화면(홈) '나의 현황'의 '나의 누적 PV' 숫자입니다. 하위매출 정산 표의 맨 윗줄 '회원 보유'와 같습니다. 가입 후 지금까지 산 전체입니다.
 
 어떻게 적나요?
 보이는 숫자 그대로 적습니다. 이번 반월 구매가 들어 있어도 빼지 않습니다. 1,000,000 PV면 100.
@@ -103,7 +107,9 @@ import{c as e,g as t,h as n,m as r,o as i,p as a,s as o}from"./engine-C6Ezq-ze.j
         <div class="panel"><h2>이렇게 대응하세요</h2><ol class="acts">${Z.join(``)}</ol></div><div id="mRec"></div>
         <div class="panel"><h2>구매 날짜 팁</h2>
         <div class="vs"><div><span>한꺼번에 사면</span><b class="mono">${m>=3e5?`15`:`0`}점</b></div><div class="win"><span>30만씩 나눠 좌·우 날짜를 맞추면</span><b class="mono">${Q.points}점</b></div></div>
-        <p class="muted" style="margin:12px 0 0">지금 약한 쪽 실적과 남은 ${U.left+1}일 기준, 등급 ${C}. 1점 금액(N값)은 매일 바뀝니다.</p></div>`,b||te(j(`#mRec`),E,I,[{label:`특약점까지`,pv:y,note:`본인 누적 구매가 70만이 되어야 판매사가 될 수 있습니다. 본인 구매는 이번 반월 실적에도 들어갑니다.`},{label:`${p?`좌`:`우`} · 약한 쪽`,pv:k,note:m>=3e5?`이 쪽 회원이 사도 되고, 본인이 사도 이 쪽에 더해집니다.`:`이 쪽 회원의 구매로 채웁니다. 약한 쪽이 30만을 넘으면 본인 구매도 더할 수 있습니다.`},{label:`${p?`우`:`좌`} · 큰 쪽`,pv:_,note:`이 쪽 회원의 구매로 채웁니다.`},{label:`하루 30만`,pv:30*t,note:`좌·우가 같은 날 30만 이상이면 그날 후원수당 점수가 납니다. 하루치 구매 예시입니다.`}],[d])},l=j(`#mPaste`);l.addEventListener(`input`,e=>{e.stopPropagation();let n=(l.value.replace(/\d{4}-\d{2}-\d{2}/g,` `).match(/\d{1,3}(?:,\d{3})+|\d+/g)??[]).map(e=>Number(e.replace(/,/g,``))),r=j(`#mPasteMsg`);if(n.length<3){r.innerHTML=l.value.trim()?`<p class="mo-miss">숫자를 찾지 못했습니다. 표의 숫자 줄까지 함께 칠해서 복사해 주세요.</p>`:``;return}let[i,a,o,s]=n,u=(e,n)=>{j(`#`+e).value=g(String(Math.round(n/t*1e4)/1e4))};u(`mL`,i),u(`mR`,a),u(`mS`,o);let d=Math.min(i,a),f=d+(d>=3e5?o:0),p=j(`#mC`).value.trim()===``;r.innerHTML=`<p class="okline">읽었습니다: 좌 ${i.toLocaleString(`ko-KR`)} · 우 ${a.toLocaleString(`ko-KR`)} · 본인(회원매출) ${o.toLocaleString(`ko-KR`)} PV${s==null?``:` · 소실적 ${s.toLocaleString(`ko-KR`)}${s===f?` (계산과 일치)`:` (계산 ${f.toLocaleString(`ko-KR`)}과 다름, 표를 다시 확인해 주세요)`}`}</p>${p?`<p class="mo-miss">표에는 본인 누적이 없습니다. 아래 <b>본인 누적 PV</b>(마이오피스 보유PV, 이번 반월 구매 포함)만 적어 주세요(특약점 70만 확인용).</p>`:``}`,c(),p&&j(`#mC`).focus()}),M.addEventListener(`input`,c),c(),k(j(`#mMx`),{nValue:a})}function K(){M.innerHTML=`${H(`최저가 상품`,`모자란 PV를 가장 적은 돈으로 · 회원의 지갑부터 생각합니다 · 상품 목록 ${c} 기준`)}
+        <p class="muted" style="margin:12px 0 0">지금 약한 쪽 실적과 남은 ${U.left+1}일 기준, 등급 ${C}. 1점 금액(N값)은 매일 바뀝니다.</p></div>`,b||te(j(`#mRec`),E,I,[{label:`특약점까지`,pv:y,note:`본인 누적 구매가 70만이 되어야 판매사가 될 수 있습니다. 본인 구매는 이번 반월 실적에도 들어갑니다.`},{label:`${p?`좌`:`우`} · 약한 쪽`,pv:k,note:m>=3e5?`이 쪽 회원이 사도 되고, 본인이 사도 이 쪽에 더해집니다.`:`이 쪽 회원의 구매로 채웁니다. 약한 쪽이 30만을 넘으면 본인 구매도 더할 수 있습니다.`},{label:`${p?`우`:`좌`} · 큰 쪽`,pv:_,note:`이 쪽 회원의 구매로 채웁니다.`},{label:`하루 30만`,pv:30*t,note:`좌·우가 같은 날 30만 이상이면 그날 후원수당 점수가 납니다. 하루치 구매 예시입니다.`}],[d])},l=j(`#mPaste`);l.addEventListener(`input`,e=>{e.stopPropagation();let n=l.value,r=j(`#mPasteMsg`),i=(e,n)=>{j(`#`+e).value=g(String(Math.round(n/t*1e4)/1e4))},a=e=>Number(e.replace(/,/g,``)),o=e=>e.toLocaleString(`ko-KR`),s=e=>j(`#`+e).value.trim()===``;if(!n.trim()){r.innerHTML=``;return}let u=n.match(/총\s*([\d,]+)\s*PV/);if(/판매번호|상품명/.test(n)&&u){i(`mS`,a(u[1])),r.innerHTML=`<p class="okline">나의 매출 표를 읽었습니다: 이번 반월 본인 구매 ${o(a(u[1]))} PV</p><p class="mo-miss">기간이 이번 반월(1~15일 또는 16일~말일)로 맞는지 확인해 주세요.${s(`mL`)?` 이제 <b>수당 → 수당 정산 → 하위매출 정산</b> 표를 붙여 넣으면 좌·우가 채워집니다.`:``}</p>`,l.value=``,c();return}if(/회원\s*보유|좌\s*합계/.test(n)){let e=n.match(/좌\s*합계\s*([\d,]+)\s*PV/),t=n.match(/우\s*합계\s*([\d,]+)\s*PV/),u=n.slice(Math.max(0,n.indexOf(`기준일자`))).replace(/\d{4}-\d{2}-\d{2}(\s+\d{1,2}:\d{2}(:\d{2})?)?/g,`
+@
+`).split(`@`).slice(1).map(e=>(e.match(/\d{1,3}(?:,\d{3})+|\d+/g)??[]).map(a)).filter(e=>e.length>=3),d=e?a(e[1]):u.reduce((e,t)=>e+t[0],0),f=t?a(t[1]):u.reduce((e,t)=>e+t[1],0);if(!e&&!u.length){r.innerHTML=`<p class="mo-miss">숫자를 찾지 못했습니다. "전체 ○ 좌 합계" 줄부터 표 끝까지 함께 칠해서 복사해 주세요.</p>`;return}i(`mL`,d),i(`mR`,f);let p=u[0]?.[2];p!=null&&i(`mC`,p),r.innerHTML=`<p class="okline">하위매출 정산 표를 읽었습니다: 좌 ${o(d)} · 우 ${o(f)} PV${p==null?``:` · 본인 누적(회원 보유) ${o(p)} PV`}</p>${s(`mS`)?`<p class="mo-miss">이번 반월 본인 구매는 이 표에 없습니다. <b>매출 → 나의 매출</b>에서 기간을 이번 반월로 검색한 표를 이 칸에 한 번 더 붙여 넣거나, 아래 <b>이번 반월 본인 구매</b> 칸에 직접 적어 주세요.</p>`:``}`,l.value=``,c();return}let d=(n.slice(Math.max(0,n.indexOf(`기준일자`))).replace(/\d{4}-\d{2}-\d{2}(\s+\d{1,2}:\d{2}(:\d{2})?)?/g,` `).match(/\d{1,3}(?:,\d{3})+|\d+/g)??[]).map(a);if(d.length<3){r.innerHTML=`<p class="mo-miss">어떤 표인지 알아보지 못했습니다. 위 안내의 메뉴에서 표를 다시 복사해 주세요.</p>`;return}let[f,p,m,h]=d;i(`mL`,f),i(`mR`,p),i(`mS`,m);let _=Math.min(f,p),v=_+(_>=3e5?m:0),y=s(`mC`);r.innerHTML=`<p class="okline">읽었습니다: 좌 ${o(f)} · 우 ${o(p)} · 본인(회원매출) ${o(m)} PV${h==null?``:` · 소실적 ${o(h)}${h===v?` (계산과 일치)`:` (계산 ${o(v)}과 다름, 표를 다시 확인해 주세요)`}`}</p>${y?`<p class="mo-miss">이 표에는 본인 누적이 없습니다. 아래 <b>본인 누적 PV</b>(마이오피스 홈 → 나의 현황 → 나의 누적 PV)를 적어 주세요.</p>`:``}`,l.value=``,c(),y&&j(`#mC`).focus()}),M.addEventListener(`input`,c),c(),k(j(`#mMx`),{nValue:a})}function K(){M.innerHTML=`${H(`최저가 상품`,`모자란 PV를 가장 적은 돈으로 · 회원의 지갑부터 생각합니다 · 상품 목록 ${c} 기준`)}
   <div class="panel"><h2>얼마를 채울까요?</h2><p class="muted" style="margin:0 0 12px">모자란 PV를 적거나 아래 단추를 누르면, 그 PV를 가장 적은 돈으로 채우는 상품 조합 세 가지를 보여 드립니다.</p><div class="grid">${B(`cT`,`채울 PV<span class="qmark" data-tip="내 판매사 화면에서 나온 모자란 PV를 그대로 적으면 됩니다. 예: 특약점까지 70만이 모자라면 70.">?</span>`,``)}${B(`cQ`,`상품당 최대 개수<span class="qmark" data-tip="한 상품을 너무 많이 사지 않게 개수를 묶습니다. 0이면 제한이 없습니다.">?</span>`,0,`0 = 제한 없음`)}</div>
   <div class="row"><button class="btn ghost" data-pv="30">30만</button><button class="btn ghost" data-pv="70">특약점 70만</button><button class="btn ghost" data-pv="150">대리점 150만</button></div></div><div id="cOut"></div>`;let e=[],t=()=>{if(V(),j(`#cT`).value.trim()===``){e=[],j(`#cOut`).innerHTML=`<div class="mwait">채울 PV를 적거나 단추를 누르면 가장 싼 상품 조합이 나옵니다.</div>`;return}let t=h(j(`#cQ`).value)||void 0;e=[...s(E,L(`cT`),{asOf:I,maxQtyEach:t},1),...s(E,L(`cT`),{asOf:I,maxQtyEach:t??3},1),...s(E,L(`cT`),{asOf:I,maxQtyEach:t??3,exclude:[d]},1)];let n=[`가장 싼 조합`,`여러 상품 고루`,`베스트 키트 없이`],r=e.map((e,t)=>({c:e,t:n[t]})).sort((e,t)=>e.c.totalPrice-t.c.totalPrice);e=r.map(e=>e.c),e.forEach(e=>e.lines.sort((e,t)=>e.price/e.qty-t.price/t.qty)),j(`#cOut`).innerHTML=e.length?`<p class="muted" style="margin:0 0 10px">값이 싼 조합부터, 조합 안에서도 값이 싼 상품부터 보여 드립니다.</p><div class="combos">${r.map(({c:e,t},n)=>`<div class="panel">${W(e,t)}<button class="btn ghost" data-copy="${n}" style="margin-top:12px">글로 복사</button></div>`).join(``)}</div>`:`<div class="panel">판매 중인 상품으로 조합을 만들 수 없습니다.</div>`};M.addEventListener(`input`,t),M.addEventListener(`click`,n=>{let r=n.target.closest(`button`);if(r&&(r.dataset.pv&&(j(`#cT`).value=r.dataset.pv,t()),r.dataset.copy)){let t=e[Number(r.dataset.copy)],n=`[PV ${t.target.toLocaleString(`ko-KR`)} 채우기]\n`+t.lines.map(e=>`- ${e.product.name} ${e.qty}개 (${P(e.price)})`).join(`
 `)+`\n합계 ${P(t.totalPrice)} · ${t.totalPV.toLocaleString(`ko-KR`)} PV`;navigator.clipboard.writeText(n).then(()=>r.textContent=`복사됨`,()=>r.textContent=`복사 안 됨`)}}),t()}function q(){let i=r.map(e=>`<option value="${e}"${(z.bG??`AGENT`)===e?` selected`:``}>${n[e].name}</option>`).join(``);M.innerHTML=`${H(`후원수당 계산`,`좌·우가 같은 날 30만 이상이면 점수 × N값 · 양쪽 회원의 실적이 함께 맞아야 생깁니다`)}
