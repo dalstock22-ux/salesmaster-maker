@@ -175,13 +175,13 @@ import{C as e,E as t,S as n,T as r,_ as i,c as a,d as o,f as s,g as c,h as l,l a
         <h3 class="mo-h">컨설팅</h3>
         <ul class="gs-adv">
           <li><b>점수는 사람 수가 아니라 "좌·우가 같은 날 30만씩 맞는 날"의 수로 정해집니다.</b> ${u.people}명이 1번씩 사면 ${u.points}점(한쪽 ${Y(u.left)}), 2명이 날짜를 나눠 사도 ${f.points}점(한쪽 ${Y(f.left)})입니다. 인원보다 매칭 날의 수가 중요합니다.</li>
-          <li><b>좌·우를 고르게 세우는 것이 기본입니다.</b> 한쪽에 사람이 몰리면 약한 쪽 인원만큼만 매칭되고 큰 쪽 실적은 남습니다. 한 가정이 ${Y(o)}씩이면 좌 ${u.spec.leftN} · 우 ${u.spec.rightN}가정이 판매사의 기본 그림이고, 좌·우가 같은 날 맞을 때마다 점수가 납니다. 가정이 모자란 쪽은 스폰서 라인의 품앗이로 함께 채웁니다.</li>
+          <li><b>판매사는 좌·우 합쳐 7~10분이 고르게 배치되면 충분합니다.</b> 한 분이 반월에 평균 50만~70만 PV면 양쪽 250만이 됩니다. 한쪽에 사람이 몰리면 약한 쪽 인원만큼만 매칭되고 큰 쪽 실적은 남으니 좌·우 균형이 먼저입니다. 모자란 쪽은 스폰서 라인의 품앗이로 함께 채웁니다.</li>
           <li><b>본인 매출은 사람 수를 줄여 주지만 점수를 늘리지는 않습니다.</b> 본인 ${Y(g.self)}이면 우측은 ${g.spec.rightN}명이면 되지만 점수는 ${g.points}점이고(본인 0이면 ${c[0].points}점), 본인 부담이 약 ${X(g.selfCost)}입니다. 본인 매출은 약한 쪽이 조금 모자란 날 채우는 데 쓸 때 가장 효율적입니다.</li>
           <li><b>본인 250만을 한 번에 사면</b> 그날 1번 매칭되고 나머지는 리셋됩니다. 본인 매출도 30만씩 매칭 날에 나눠 넣어야 합니다.</li>
           <li><b>스폰서 도움이 충분하다면 가장 큰 차이는 볼륨입니다.</b> 좌·우가 반월 15일 매일 30만씩 맞으면(각 450만) ${m.points}점 — 판매사 기준(${e.best250?.points??120}점)의 약 ${(m.points/Math.max(1,e.best250?.points??120)).toFixed(1)}배입니다. 인원은 날짜를 나눠 사면 줄일 수 있습니다(${e.maxPoints?`${e.maxPoints.people}명`:`—`}).</li>
         </ul>
         <h3 class="mo-h">구성별 비교 (소비자 1인 ${Y(o)}, 지원 회원 1인 최대 ${Y(l)})</h3>
-        <div class="cs-tw"><table class="gs-t smc-t"><tr><th>구성</th><th class="n">점수</th><th class="n">매칭</th><th class="n">인원</th><th class="n">본인 부담</th><th class="n">N값 가정</th><th class="n">사라진 PV</th><th>판매사</th></tr>${t.filter(e=>e.spec.key!==`field`&&e.spec.key!==`fieldSplit`).map(e=>h(e,e.spec.key===`consumer`?`hit`:e.lostPV?`bad`:``)).join(``)}</table></div>
+        <div class="cs-tw"><table class="gs-t smc-t"><tr><th>구성</th><th class="n">점수</th><th class="n">매칭</th><th class="n">인원</th><th class="n">본인 부담</th><th class="n">N값 가정</th><th class="n">사라진 PV</th><th>판매사</th></tr>${t.filter(e=>e.spec.key!==`field`&&e.spec.key!==`fieldSplit`).map(e=>h(e,e.lostPV?`bad`:``)).join(``)}</table></div>
         <h3 class="mo-h">본인 매출을 늘리면 (소비자 1인 ${Y(o)}, 1번씩)</h3>
         <div class="cs-tw"><table class="gs-t smc-t"><tr><th class="n">본인 매출</th><th class="n">좌</th><th class="n">우</th><th class="n">점수</th><th class="n">N값 가정</th><th class="n">본인 부담</th></tr>
         ${c.map(e=>`<tr><td class="n">${e.self?Y(e.self):`0`}</td><td class="n">${e.spec.leftN}명</td><td class="n">${e.spec.rightN}명</td><td class="n"><b>${e.points}점</b></td><td class="n">${X(e.amount)}</td><td class="n">${e.self?X(e.selfCost):`없음`}</td></tr>`).join(``)}</table></div>
