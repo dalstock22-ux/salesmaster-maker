@@ -1,7 +1,7 @@
 // 여러 언어로 보기. 한국어 원문은 그대로 두고, /i18n/언어.json 의 번역으로 화면 글자만 바꾼다. 번역이 없는 문장은 한국어로 남는다.
 (function () {
   var L = [['ko', '한국어'], ['en', 'English'], ['zh', '中文'], ['ja', '日本語'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'], ['id', 'Bahasa Indonesia'], ['my', 'မြန်မာ'], ['bn', 'বাংলা'], ['hi', 'हिन्दी'], ['ar', 'العربية'], ['ru', 'Русский'], ['es', 'Español'], ['pt', 'Português'], ['fr', 'Français'], ['de', 'Deutsch'], ['pl', 'Polski'], ['ro', 'Română']];
-  var ME = document.currentScript, BASE = ME ? ME.src.replace(/[^\/]*$/, '') : '/', VER = '2';
+  var ME = document.currentScript, BASE = ME ? ME.src.replace(/[^\/]*$/, '') : '/', VER = '3';
   var KO = /[가-힣]/, INL = /^(B|EM|BR|SMALL|I|SPAN|STRONG|A|SUP|U|MARK|CODE)$/, SKIP = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/, AT = ['alt', 'placeholder', 'aria-label', 'title', 'data-tip'];
   var q = new URLSearchParams(location.search).get('lang'), has = function (c) { return L.some(function (x) { return x[0] === c; }); }, lang = 'ko', D = null, keys = null;
   try { if (q && has(q)) localStorage.setItem('amm.lang', q); lang = localStorage.getItem('amm.lang') || 'ko'; } catch (e) { if (q) lang = q; }
@@ -88,6 +88,6 @@
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; root.classList.add('tr', 'tr-wait');
     var show = function () { root.classList.remove('tr-wait'); }; setTimeout(show, 2500);
     var got = fetch(BASE + 'i18n/' + lang + '.json?v=' + VER).then(function (r) { return r.json(); });
-    ready(function () { mount(); got.then(function (d) { D = d; run(); show(); try { var cb = navigator.clipboard, cw = cb.writeText.bind(cb); cb.writeText = function (t) { return cw(t.split('\n').map(window.ammT).join('\n')); }; } catch (e) {} new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'characterData') { var p = m.target.parentElement; if (p && KO.test(m.target.data)) walk(p); } else m.addedNodes.forEach(function (n) { if (!n.isConnected) return; if (n.nodeType === 1) walk(n); else if (n.nodeType === 3 && KO.test(n.data) && n.parentElement) walk(n.parentElement); }); }); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }).catch(show); });
+    ready(function () { mount(); got.then(function (d) { D = d; run(); show(); try { var cb = navigator.clipboard, cw = cb.writeText.bind(cb); cb.writeText = function (t) { return cw(t.split('\n').map(window.ammT).join('\n')); }; } catch (e) {} new MutationObserver(function (ms, ob) { ms.forEach(function (m) { if (m.type === 'characterData') { var p = m.target.parentElement; if (p && KO.test(m.target.data)) walk(p); } else m.addedNodes.forEach(function (n) { if (!n.isConnected) return; if (n.nodeType === 1) walk(n); else if (n.nodeType === 3 && KO.test(n.data) && n.parentElement) walk(n.parentElement); }); }); ob.takeRecords(); /* 내가 바꾼 글은 다시 보지 않는다: 번역문에 한글이 남으면 끝없이 돌던 문제 */ }).observe(document.body, { childList: true, subtree: true, characterData: true }); }).catch(show); });
   } else ready(function () { mount(); if (keys) { window.__run = run; setTimeout(run, 1200); } });
 })();
