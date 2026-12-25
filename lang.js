@@ -1,7 +1,7 @@
 // 여러 언어로 보기. 한국어 원문은 그대로 두고, /i18n/언어.json 의 번역으로 화면 글자만 바꾼다. 번역이 없는 문장은 한국어로 남는다.
 (function () {
   var L = [['ko', '한국어'], ['en', 'English'], ['zh', '中文'], ['ja', '日本語'], ['vi', 'Tiếng Việt'], ['th', 'ไทย'], ['id', 'Bahasa Indonesia'], ['my', 'မြန်မာ'], ['bn', 'বাংলা'], ['hi', 'हिन्दी'], ['ar', 'العربية'], ['ru', 'Русский'], ['es', 'Español'], ['pt', 'Português'], ['fr', 'Français'], ['de', 'Deutsch'], ['pl', 'Polski'], ['ro', 'Română']];
-  var ME = document.currentScript, BASE = ME ? ME.src.replace(/[^\/]*$/, '') : '/', VER = '3';
+  var ME = document.currentScript, BASE = ME ? ME.src.replace(/[^\/]*$/, '') : '/', VER = '4';
   var KO = /[가-힣]/, INL = /^(B|EM|BR|SMALL|I|SPAN|STRONG|A|SUP|U|MARK|CODE)$/, SKIP = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/, AT = ['alt', 'placeholder', 'aria-label', 'title', 'data-tip'];
   var q = new URLSearchParams(location.search).get('lang'), has = function (c) { return L.some(function (x) { return x[0] === c; }); }, lang = 'ko', D = null, keys = null;
   try { if (q && has(q)) localStorage.setItem('amm.lang', q); lang = localStorage.getItem('amm.lang') || 'ko'; } catch (e) { if (q) lang = q; }
